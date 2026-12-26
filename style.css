@@ -1,0 +1,23 @@
+:root { --bg: #161716; --ink: #e9e8e4; --gap: 10px; --row: 340px; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0 clamp(12px, 3vw, 48px) 64px; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { padding: clamp(28px, 6vw, 72px) 0 clamp(20px, 3vw, 36px); }
+h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 400; }
+
+/* Rows of equal height: each photo grows in proportion to its own shape. */
+#gallery { display: flex; flex-wrap: wrap; gap: var(--gap); }
+#gallery button { flex: var(--ratio) 1 calc(var(--ratio) * var(--row)); aspect-ratio: var(--ratio); min-width: 0; padding: 0; border: 0; background: #222422; cursor: zoom-in; }
+#gallery button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#gallery::after { content: ""; flex: 10 1 var(--row); }
+#gallery:has(#empty)::after { content: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0c0d0c; }
+dialog img { width: 100%; height: 100%; padding: clamp(0px, 3vw, 40px); object-fit: contain; }
+dialog button { position: absolute; width: 48px; height: 48px; border: 0; background: #0c0d0c99; color: var(--ink); font-size: 24px; cursor: pointer; }
+dialog button:focus-visible { outline-offset: -4px; }
+#prev { left: 0; top: calc(50% - 24px); }
+#next { right: 0; top: calc(50% - 24px); }
+#close { right: 0; top: 0; }
+
+@media (max-width: 600px) { :root { --row: 200px; --gap: 6px; } }
