@@ -5,11 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photography</title>
 <meta name="description" content="A photography portfolio.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="looks.js"></script>
+<script src="switcher.js"></script>
 </head>
 <body>
-<header><h1>Photography</h1></header>
+<header>
+  <div id="top">
+    <button id="logo" aria-label="Next colours" title="Click for the next look"><img alt=""></button>
+    <button id="mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v3h-2zM11 20h2v3h-2zM1 11h3v2H1zM20 11h3v2h-3zM4.9 3.5 7 5.6 5.6 7 3.5 4.9zM18.4 17l2.1 2.1-1.4 1.4-2.1-2.1zM3.5 19.1 5.6 17 7 18.4l-2.1 2.1zM17 5.6l2.1-2.1 1.4 1.4L18.4 7z"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A9 9 0 0 1 9.4 3.5a9 9 0 1 0 11.1 11.1Z"/></svg>
+    </button>
+  </div>
+  <h1>Photography</h1>
+</header>
 <main id="gallery"><p id="empty">Photos coming soon.</p></main>
 <dialog id="viewer" aria-label="Photo viewer">
   <img id="full" alt="">
@@ -17,6 +29,7 @@
   <button id="next" aria-label="Next photo">&#8594;</button>
   <button id="close" aria-label="Close">&#215;</button>
 </dialog>
+<script src="backdrop.js"></script>
 <script src="photos.js"></script>
 <script src="gallery.js"></script>
 </body>
